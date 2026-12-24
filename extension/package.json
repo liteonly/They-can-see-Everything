@@ -1,6 +1,6 @@
 {
   "name": "they-can-see-everything",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "description": "See exactly what websites learn about you. Local-only, nothing leaves your browser.",
   "license": "MIT",
@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
-    "build": "wxt build",
+    "build": "wxt build && node scripts/check-no-network.mjs",
     "build:firefox": "wxt build -b firefox",
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
@@ -16,14 +16,18 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "fixtures": "node fixtures/server.mjs",
-    "postinstall": "wxt prepare"
+    "postinstall": "wxt prepare",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@tcse/design": "*",
+    "idb": "^8.0.4",
     "tldts": "^7.6.10"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@wxt-dev/module-svelte": "^2.0.5",
+    "fake-indexeddb": "^6.2.9",
     "tslib": "^2.9.1",
     "web-ext": "^10.10.0",
     "wxt": "^0.21.5"
