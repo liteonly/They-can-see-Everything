@@ -1,6 +1,6 @@
 {
   "name": "they-can-see-everything",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "See exactly what websites learn about you. Local-only, nothing leaves your browser.",
   "license": "MIT",
